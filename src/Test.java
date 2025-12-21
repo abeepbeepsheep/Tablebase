@@ -1,5 +1,4 @@
 import com.github.bhlangonijr.chesslib.*;
-import com.github.bhlangonijr.chesslib.move.Move;
 
 public class Test {
 
@@ -8,22 +7,27 @@ public class Test {
         Board board = new Board();
         board.loadFromFen("8/8/8/8/8/8/8/8 - -");
         board.setPiece(Piece.WHITE_KING, Square.A7);
-        board.setPiece(Piece.BLACK_KING, Square.H7);
-        board.setPiece(Piece.WHITE_PAWN, Square.A2);
+        board.setPiece(Piece.BLACK_KING, Square.C7);
+        board.setPiece(Piece.WHITE_ROOK, Square.G2);
         //board.setPiece(Piece.BLACK_QUEEN, Square.G2);
         board.setSideToMove(Side.WHITE);
-        Solver.generate(board);
+        Solver solver = new Solver(board);
+        solver.generate();
+        System.out.println("generated");
+        solver.setName("KRr.txt");
+        solver.solve();
+        System.out.println("solved");
         //System.out.println(Solver.getStatesSize());
         //print the chessboard in a human-readable form
-        Solver curr = Solver.of(board);
-        Solver.solve();
-        Solver solver = curr;
-        while (solver != null) {
-            System.out.println(solver.getBoard());
-            System.out.println(solver.getBoard().getFen(false));
-            System.out.println(solver.getScore());
-            System.out.println(solver.getMove());
-            solver = solver.getNext();
+        Solver.State curr = solver.getState(board);
+        System.out.println(curr.getScore());
+        Solver.State state = curr;
+        while (state != null) {
+            System.out.println(state.getBoard().getFen(false));
+            System.out.println(state.getMove());
+            state = state.getNext();
         }
+        solver.export();
+        System.out.println("exported");
     }
 }

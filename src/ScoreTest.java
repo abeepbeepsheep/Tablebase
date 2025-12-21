@@ -1,5 +1,5 @@
 public class ScoreTest {
-    public static void main(String args[]) {
+    public static void main(String[] args) {
         Score slowWhite = new Score(Result.WHITE, 100);
         Score fastWhite = new Score(Result.WHITE, 1);
         Score slowBlack = new Score(Result.BLACK, 100);

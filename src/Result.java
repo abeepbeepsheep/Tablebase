@@ -4,7 +4,7 @@ public enum Result implements Comparable<Result> {
     DRAW(0);
 
     public final int value;
-    private Result(int value) {
+    Result(int value) {
         this.value = value;
     }
 }
